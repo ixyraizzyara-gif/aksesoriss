@@ -1,0 +1,694 @@
+/* ==========================================
+   AKSESORIS - MAIN STYLESHEET
+   Theme: Soft Pink Aesthetic
+========================================== */
+
+
+/* ==========================================
+   1. RESET & GLOBAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #d66b91;
+    --pink-dark: #b84f78;
+    --pink-light: #f9dce7;
+    --pink-soft: #fff1f5;
+    --background: #fff7fa;
+    --white: #ffffff;
+    --text: #493640;
+    --border: #f0c5d5;
+    --shadow: 0 5px 20px rgba(180, 90, 125, 0.12);
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* ==========================================
+   2. HEADER & NAVIGATION
+========================================== */
+
+header {
+    width: 100%;
+    background: var(--white);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--pink);
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--pink);
+}
+
+
+/* ==========================================
+   3. HERO / HALAMAN UTAMA
+========================================== */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #f9dce7,
+        #fff1f5,
+        #f4d8e5
+    );
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-content h1 {
+    color: #bd557e;
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #755665;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 32px;
+    background: var(--pink);
+    color: white;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--pink-dark);
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   4. HALAMAN TENTANG
+========================================== */
+
+.tentang {
+    padding: 80px 10%;
+    text-align: center;
+    background: var(--white);
+}
+
+.tentang h2 {
+    color: #bd557e;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.tentang p {
+    max-width: 750px;
+    margin: 12px auto;
+    line-height: 1.9;
+    color: #705967;
+}
+
+.tentang h3 {
+    color: var(--pink);
+    margin-top: 35px;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   5. HALAMAN PRODUK
+========================================== */
+
+.produk {
+    padding: 75px 8%;
+    text-align: center;
+    background: var(--background);
+}
+
+.produk h2 {
+    color: #bd557e;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.produk > p {
+    color: #806778;
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   6. GRID PRODUK
+========================================== */
+
+#daftar-produk {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+
+    gap: 25px;
+    margin-top: 35px;
+    align-items: stretch;
+}
+
+
+/* ==========================================
+   7. KARTU PRODUK
+========================================== */
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    background: var(--white);
+    padding: 16px;
+
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(180, 90, 125, 0.18);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 13px;
+    background: var(--pink-light);
+}
+
+.product-card h3 {
+    color: #bd557e;
+    font-size: 19px;
+    margin: 15px 0 8px;
+}
+
+.product-card p {
+    margin: 8px 0;
+}
+
+
+/* ==========================================
+   8. VARIASI PRODUK
+========================================== */
+
+.product-card label {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.product-card select {
+    width: 100%;
+    padding: 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--pink-soft);
+    color: var(--text);
+
+    outline: none;
+    cursor: pointer;
+}
+
+.product-card select:focus {
+    border-color: var(--pink);
+}
+
+
+/* ==========================================
+   9. HARGA PRODUK
+========================================== */
+
+.product-card .harga {
+    color: #bd557e;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+
+/* ==========================================
+   10. TOMBOL PRODUK
+========================================== */
+
+.product-card button {
+    width: 100%;
+    padding: 12px;
+
+    margin-top: auto;
+
+    border: none;
+    border-radius: 25px;
+
+    background: var(--pink);
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: var(--pink-dark);
+}
+
+
+/* ==========================================
+   11. HALAMAN PEMBAYARAN
+========================================== */
+
+.pembayaran {
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 35px;
+
+    background: var(--white);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+.pembayaran h2 {
+    color: #bd557e;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.pembayaran > p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #806778;
+}
+
+.pembayaran form {
+    display: flex;
+    flex-direction: column;
+}
+
+.pembayaran label {
+    font-weight: 600;
+    margin: 13px 0 7px;
+}
+
+.pembayaran input,
+.pembayaran textarea,
+.pembayaran select {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--pink-soft);
+    color: var(--text);
+
+    outline: none;
+}
+
+.pembayaran input:focus,
+.pembayaran textarea:focus,
+.pembayaran select:focus {
+    border-color: var(--pink);
+}
+
+.pembayaran textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.pembayaran button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+
+    background: var(--pink);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pembayaran button:hover {
+    background: var(--pink-dark);
+}
+
+
+/* ==========================================
+   12. HALAMAN DATABASE
+========================================== */
+
+.database {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.database h2 {
+    color: #bd557e;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.database > p {
+    color: #806778;
+}
+
+
+/* FORM DATABASE */
+
+.database-form {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 30px;
+
+    background: var(--white);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.database-form h3 {
+    color: var(--pink-dark);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.database-form form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.database-form label {
+    font-weight: 600;
+    margin: 12px 0 7px;
+}
+
+.database-form input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--pink-soft);
+    outline: none;
+}
+
+.database-form input:focus {
+    border-color: var(--pink);
+}
+
+.database-form button {
+    margin-top: 22px;
+    padding: 13px;
+
+    background: var(--pink);
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.database-form button:hover {
+    background: var(--pink-dark);
+}
+
+
+/* ==========================================
+   13. TABEL DATABASE
+========================================== */
+
+.tabel-database {
+    width: 100%;
+    margin: 45px auto;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+.tabel-database h3 {
+    color: var(--pink-dark);
+    margin-bottom: 20px;
+}
+
+.tabel-database table {
+    width: 100%;
+    min-width: 550px;
+
+    border-collapse: collapse;
+    background: white;
+}
+
+.tabel-database th,
+.tabel-database td {
+    padding: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.tabel-database th {
+    background: var(--pink);
+    color: white;
+}
+
+.tabel-database tr:nth-child(even) {
+    background: var(--pink-soft);
+}
+
+
+/* ==========================================
+   14. FOOTER
+========================================== */
+
+footer {
+    background: #d66b91;
+    color: white;
+
+    text-align: center;
+    padding: 24px 15px;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   15. RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .produk {
+        padding: 60px 5%;
+    }
+
+}
+
+
+/* ==========================================
+   16. RESPONSIVE HP
+========================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 370px;
+        padding: 40px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .tentang {
+        padding: 55px 7%;
+    }
+
+    .tentang h2,
+    .produk h2,
+    .database h2 {
+        font-size: 27px;
+    }
+
+    .produk {
+        padding: 55px 12px;
+    }
+
+    #daftar-produk {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .product-card img {
+        height: 140px;
+    }
+
+    .product-card h3 {
+        font-size: 15px;
+    }
+
+    .product-card .harga {
+        font-size: 16px;
+    }
+
+    .product-card button {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .product-card select {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .pembayaran {
+        margin: 25px 14px;
+        padding: 22px;
+    }
+
+    .pembayaran h2 {
+        font-size: 25px;
+    }
+
+    .database {
+        padding: 40px 14px;
+    }
+
+    .database-form {
+        padding: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   17. RESPONSIVE HP KECIL
+========================================== */
+
+@media (max-width: 360px) {
+
+    #daftar-produk {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 190px;
+    }
+
+}

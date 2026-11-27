@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AKSESORIS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-wrapper {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 36px 20px 70px;
+        }
+
+        .admin-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .admin-topbar h1 {
+            color: #bd557e;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .admin-topbar p {
+            color: #755665;
+            font-size: 14px;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--white);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #9ca3af;
+        }
+
+        .status-dot.online {
+            background: #22c55e;
+        }
+
+        .status-dot.error {
+            background: #ef4444;
+        }
+
+        .btn-admin {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 25px;
+            background: var(--pink);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-admin:hover {
+            background: var(--pink-dark);
+        }
+
+        .btn-admin.secondary {
+            background: var(--white);
+            color: var(--pink-dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-admin.secondary:hover {
+            background: var(--pink-soft);
+        }
+
+        .btn-admin.danger {
+            background: #e11d48;
+        }
+
+        .btn-admin.danger:hover {
+            background: #be123c;
+        }
+
+        .btn-admin.small {
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #7d6270;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--pink-dark);
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: #8c707e;
+            margin-top: 4px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--pink);
+            color: var(--white);
+            border-color: var(--pink);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .admin-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .admin-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .admin-card-header h2 {
+            color: #bd557e;
+            font-size: 20px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-row input,
+        .filter-row select {
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--pink-soft);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--pink-soft);
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--pink);
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--pink);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            min-width: 780px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px 10px;
+            border: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .admin-table th {
+            background: var(--pink);
+            color: var(--white);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .admin-table tr:nth-child(even) {
+            background: var(--pink-soft);
+        }
+
+        .thumb {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge.menunggu { background: #fef3c7; color: #92400e; }
+        .badge.diproses { background: #dbeafe; color: #1e40af; }
+        .badge.dikirim { background: #ede9fe; color: #5b21b6; }
+        .badge.selesai, .badge.lunas, .badge.aktif { background: #dcfce7; color: #166534; }
+        .badge.dibatalkan, .badge.gagal, .badge.nonaktif { background: #fee2e2; color: #991b1b; }
+
+        .inline-select {
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--text);
+            font-size: 12px;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .cell-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .alert-banner {
+            display: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .alert-banner.show {
+            display: block;
+        }
+
+        .alert-banner.info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+        }
+
+        .alert-banner.warn {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+        }
+
+        .alert-banner.success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .alert-banner.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .sql-box {
+            background: #2b1f26;
+            color: #fce7f3;
+            padding: 16px;
+            border-radius: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.55;
+            margin-top: 10px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .quick-link-card {
+            display: block;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--pink-soft);
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .quick-link-card:hover {
+            background: var(--pink-light);
+            transform: translateY(-2px);
+        }
+
+        .quick-link-card strong {
+            display: block;
+            color: var(--pink-dark);
+            margin-bottom: 4px;
+        }
+
+        .muted {
+            color: #7d6270;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px;
+            color: #7d6270;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AKSESORIS. <span style="font-size: 13px; font-weight: 700; color: #755665;">ADMIN</span></div>
+        <nav>
+            <a href="tentang.html" target="_blank">Web: Tentang</a>
+            <a href="produk.html" target="_blank">Web: Produk</a>
+            <a href="pembayaran.html" target="_blank">Web: Pembayaran</a>
+            <a href="database.html" target="_blank">Web: Database</a>
+        </nav>
+    </header>
+
+    <main class="admin-wrapper">
+        <div class="admin-topbar">
+            <div>
+                <h1>Panel Koordinasi Admin</h1>
+                <p>Kelola katalog produk, pesanan masuk, status pembayaran, dan data pelanggan yang terhubung langsung ke web utama.</p>
+            </div>
+            <div class="admin-actions">
+                <span class="status-pill" id="statusKoneksi">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Menghubungkan ke Supabase...</span>
+                </span>
+                <button type="button" class="btn-admin" id="btnRefresh">Muat Ulang Data</button>
+            </div>
+        </div>
+
+        <div id="notifikasi" class="alert-banner"></div>
+
+        <!-- RINGKASAN -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Produk di Web Utama</div>
+                <div class="stat-value" id="statProdukAktif">0</div>
+                <div class="stat-sub" id="statProdukTotal">dari 0 total produk</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Pesanan Masuk</div>
+                <div class="stat-value" id="statPesananTotal">0</div>
+                <div class="stat-sub" id="statPesananMenunggu">0 menunggu diproses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Omzet (Non-Batal)</div>
+                <div class="stat-value" id="statOmzet">Rp0</div>
+                <div class="stat-sub" id="statPembayaranLunas">0 pembayaran lunas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Pelanggan</div>
+                <div class="stat-value" id="statPelanggan">0</div>
+                <div class="stat-sub">data pembeli tersimpan</div>
+            </div>
+        </section>
+
+        <!-- NAVIGASI TAB -->
+        <div class="admin-tabs">
+            <button type="button" class="tab-btn active" data-tab="pesanan">Pesanan &amp; Pembayaran</button>
+            <button type="button" class="tab-btn" data-tab="produk">Kelola Produk</button>
+            <button type="button" class="tab-btn" data-tab="pelanggan">Data Pelanggan</button>
+            <button type="button" class="tab-btn" data-tab="koordinasi">Koordinasi &amp; SQL RLS</button>
+        </div>
+
+        <!-- TAB 1: PESANAN & PEMBAYARAN -->
+        <section id="tab-pesanan" class="tab-panel active">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Daftar Pesanan &amp; Pembayaran</h2>
+                    <div class="filter-row">
+                        <input type="search" id="cariPesanan" placeholder="Cari nomor order, nama, WA...">
+                        <select id="filterStatusPesanan">
+                            <option value="">Semua Status Pesanan</option>
+                            <option value="Menunggu">Menunggu</option>
+                            <option value="Diproses">Diproses</option>
+                            <option value="Dikirim">Dikirim</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Dibatalkan">Dibatalkan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>No. Pesanan &amp; Waktu</th>
+                                <th>Pelanggan</th>
+                                <th>Item &amp; Total</th>
+                                <th>Status Pesanan</th>
+                                <th>Pembayaran</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyPesanan">
+                            <tr><td colspan="6" class="empty-state">Memuat data pesanan...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: KELOLA PRODUK -->
+        <section id="tab-produk" class="tab-panel">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2 id="judulFormProduk">Tambah Produk Baru</h2>
+                    <button type="button" class="btn-admin secondary small" id="btnResetProduk">Reset Form</button>
+                </div>
+
+                <form id="formProduk">
+                    <input type="hidden" id="produkId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="inputNamaProduk">Nama Produk *</label>
+                            <input type="text" id="inputNamaProduk" placeholder="Contoh: Kalung Mutiara" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputKategori">Kategori</label>
+                            <input type="text" id="inputKategori" value="Aksesoris" placeholder="Aksesoris">
+                        </div>
+                        <div class="form-group">
+                            <label for="inputHarga">Harga (Rp) *</label>
+                            <input type="number" id="inputHarga" min="0" step="500" placeholder="15000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputStok">Stok *</label>
+                            <input type="number" id="inputStok" min="0" value="20" required>
+                        </div>
+                        <div class="form-group full">
+                            <label for="inputGambarUrl">URL Gambar</label>
+                            <input type="url" id="inputGambarUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group full">
+                            <label for="inputDeskripsi">Deskripsi</label>
+                            <textarea id="inputDeskripsi" rows="2" placeholder="Deskripsi singkat produk..."></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <div class="checkbox-row">
+                                <input type="checkbox" id="inputAktif" checked>
+                                <label for="inputAktif" style="margin: 0; cursor: pointer;">Tampilkan produk di web utama (aktif)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 18px; display: flex; gap: 10px;">
+                        <button type="submit" class="btn-admin" id="btnSimpanProduk">Simpan Produk</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Katalog Produk (Tersinkron ke Web Utama)</h2>
+                    <div class="filter-row">
+                        <input type="search" id="cariProduk" placeholder="Cari nama produk...">
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nama &amp; Deskripsi</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Tampil di Web</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyProduk">
+                            <tr><td colspan="6" class="empty-state">Memuat produk...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: DATA PELANGGAN -->
+        <section id="tab-pelanggan" class="tab-panel">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Data Pelanggan</h2>
+                    <div class="filter-row">
+                        <input type="search" id="cariPelanggan" placeholder="Cari nama, nomor WA, alamat...">
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Pelanggan</th>
+                                <th>No. WhatsApp</th>
+                                <th>Alamat</th>
+                                <th>Jumlah Pesanan</th>
+                                <th>Terdaftar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyPelanggan">
+                            <tr><td colspan="6" class="empty-state">Memuat data pelanggan...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: KOORDINASI WEB UTAMA & SQL RLS -->
+        <section id="tab-koordinasi" class="tab-panel">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Pratinjau Halaman Web Utama</h2>
+                </div>
+                <p class="muted" style="margin-bottom: 14px;">
+                    Perubahan pada tabel <strong>produk</strong> (tambah, edit harga/stok, aktif/nonaktif) otomatis tercermin pada halaman web utama di bawah ini.
+                </p>
+                <div class="quick-links">
+                    <a class="quick-link-card" href="tentang.html" target="_blank">
+                        <strong>Tentang (tentang.html)</strong>
+                        <span class="muted">Halaman beranda &amp; profil toko</span>
+                    </a>
+                    <a class="quick-link-card" href="produk.html" target="_blank">
+                        <strong>Katalog Produk (produk.html)</strong>
+                        <span class="muted">Menampilkan produk aktif dari Supabase</span>
+                    </a>
+                    <a class="quick-link-card" href="pembayaran.html" target="_blank">
+                        <strong>Form Pembayaran (pembayaran.html)</strong>
+                        <span class="muted">Checkout pelanggan ke database</span>
+                    </a>
+                    <a class="quick-link-card" href="database.html" target="_blank">
+                        <strong>Daftar Database (database.html)</strong>
+                        <span class="muted">Tabel ringkasan produk aktif</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Konfigurasi SQL RLS untuk Operasi Admin</h2>
+                    <button type="button" class="btn-admin small" id="btnCopySql">Salin SQL</button>
+                </div>
+                <p class="muted">
+                    Jika tombol <strong>Tambah/Edit/Hapus Produk</strong> atau <strong>Ubah Status Pesanan/Pembayaran</strong> gagal atau tidak berubah karena Row Level Security (RLS) Supabase, jalankan SQL berikut pada <strong>Supabase Dashboard → SQL Editor</strong>.
+                    Untuk penggunaan produksi publik, disarankan memakai Supabase Auth agar hanya akun admin yang dapat mengubah data.
+                </p>
+                <pre class="sql-box" id="sqlAdminRls">-- Policy agar halaman admin &amp; checkout dapat mengelola data di Supabase
+DROP POLICY IF EXISTS "Allow anon insert produk" ON public.produk;
+CREATE POLICY "Allow anon insert produk" ON public.produk FOR INSERT TO anon WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow anon update produk" ON public.produk;
+CREATE POLICY "Allow anon update produk" ON public.produk FOR UPDATE TO anon USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow anon delete produk" ON public.produk;
+CREATE POLICY "Allow anon delete produk" ON public.produk FOR DELETE TO anon USING (true);
+
+DROP POLICY IF EXISTS "Allow anon select produk all" ON public.produk;
+CREATE POLICY "Allow anon select produk all" ON public.produk FOR SELECT TO anon USING (true);
+
+DROP POLICY IF EXISTS "Allow anon update pesanan" ON public.pesanan;
+CREATE POLICY "Allow anon update pesanan" ON public.pesanan FOR UPDATE TO anon USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow anon delete pesanan" ON public.pesanan;
+CREATE POLICY "Allow anon delete pesanan" ON public.pesanan FOR DELETE TO anon USING (true);
+
+DROP POLICY IF EXISTS "Allow anon update pembayaran" ON public.pembayaran;
+CREATE POLICY "Allow anon update pembayaran" ON public.pembayaran FOR UPDATE TO anon USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Allow anon delete pembayaran" ON public.pembayaran;
+CREATE POLICY "Allow anon delete pembayaran" ON public.pembayaran FOR DELETE TO anon USING (true);
+
+DROP POLICY IF EXISTS "Allow anon delete detail_pesanan" ON public.detail_pesanan;
+CREATE POLICY "Allow anon delete detail_pesanan" ON public.detail_pesanan FOR DELETE TO anon USING (true);</pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 AKSESORIS. Admin Panel.</p>
+    </footer>
+
+    <script type="module">
+        import { supabase } from './supabase.js';
+
+        const state = {
+            produk: [],
+            pesanan: [],
+            pelanggan: [],
+            detailPesanan: [],
+            pembayaran: []
+        };
+
+        const el = {
+            statusDot: document.getElementById('statusDot'),
+            statusText: document.getElementById('statusText'),
+            notifikasi: document.getElementById('notifikasi'),
+            btnRefresh: document.getElementById('btnRefresh'),
+            statProdukAktif: document.getElementById('statProdukAktif'),
+            statProdukTotal: document.getElementById('statProdukTotal'),
+            statPesananTotal: document.getElementById('statPesananTotal'),
+            statPesananMenunggu: document.getElementById('statPesananMenunggu'),
+            statOmzet: document.getElementById('statOmzet'),
+            statPembayaranLunas: document.getElementById('statPembayaranLunas'),
+            statPelanggan: document.getElementById('statPelanggan'),
+            cariPesanan: document.getElementById('cariPesanan'),
+            filterStatusPesanan: document.getElementById('filterStatusPesanan'),
+            tbodyPesanan: document.getElementById('tbodyPesanan'),
+            formProduk: document.getElementById('formProduk'),
+            judulFormProduk: document.getElementById('judulFormProduk'),
+            btnResetProduk: document.getElementById('btnResetProduk'),
+            produkId: document.getElementById('produkId'),
+            inputNamaProduk: document.getElementById('inputNamaProduk'),
+            inputKategori: document.getElementById('inputKategori'),
+            inputHarga: document.getElementById('inputHarga'),
+            inputStok: document.getElementById('inputStok'),
+            inputGambarUrl: document.getElementById('inputGambarUrl'),
+            inputDeskripsi: document.getElementById('inputDeskripsi'),
+            inputAktif: document.getElementById('inputAktif'),
+            cariProduk: document.getElementById('cariProduk'),
+            tbodyProduk: document.getElementById('tbodyProduk'),
+            cariPelanggan: document.getElementById('cariPelanggan'),
+            tbodyPelanggan: document.getElementById('tbodyPelanggan'),
+            btnCopySql: document.getElementById('btnCopySql'),
+            sqlAdminRls: document.getElementById('sqlAdminRls')
+        };
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatRupiah(angka) {
+            return 'Rp' + Number(angka || 0).toLocaleString('id-ID');
+        }
+
+        function formatTanggal(iso) {
+            if (!iso) return '-';
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return '-';
+            return d.toLocaleString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatWaLink(nomor, pesan) {
+            const bersih = String(nomor || '').replace(/[^0-9]/g, '');
+            if (!bersih) return '';
+            const internasional = bersih.startsWith('0')
+                ? '62' + bersih.slice(1)
+                : bersih;
+            return `https://wa.me/${internasional}?text=${encodeURIComponent(pesan || '')}`;
+        }
+
+        function badgeClass(val) {
+            return String(val || '').toLowerCase().trim();
+        }
+
+        function tampilkanNotif(pesan, tipe = 'info') {
+            el.notifikasi.className = `alert-banner show ${tipe}`;
+            el.notifikasi.textContent = pesan;
+        }
+
+        function sembunyikanNotif() {
+            el.notifikasi.className = 'alert-banner';
+            el.notifikasi.textContent = '';
+        }
+
+        function setKoneksi(status, teks) {
+            el.statusDot.className = 'status-dot ' + status;
+            el.statusText.textContent = teks;
+        }
+
+        async function muatSemuaData() {
+            setKoneksi('', 'Memuat data...');
+            sembunyikanNotif();
+
+            try {
+                const [resProduk, resPesanan, resPelanggan, resDetail, resPembayaran] = await Promise.all([
+                    supabase.from('produk').select('*').order('id', { ascending: true }),
+                    supabase.from('pesanan').select('*').order('id', { ascending: false }),
+                    supabase.from('pelanggan').select('*').order('id', { ascending: false }),
+                    supabase.from('detail_pesanan').select('*').order('id', { ascending: true }),
+                    supabase.from('pembayaran').select('*').order('id', { ascending: false })
+                ]);
+
+                const errors = [resProduk, resPesanan, resPelanggan, resDetail, resPembayaran]
+                    .map(r => r.error)
+                    .filter(Boolean);
+
+                if (errors.length > 0) {
+                    throw errors[0];
+                }
+
+                state.produk = resProduk.data || [];
+                state.pesanan = resPesanan.data || [];
+                state.pelanggan = resPelanggan.data || [];
+                state.detailPesanan = resDetail.data || [];
+                state.pembayaran = resPembayaran.data || [];
+
+                setKoneksi('online', 'Terhubung ke Supabase');
+                renderSemua();
+            } catch (error) {
+                console.error('Gagal memuat data admin:', error);
+                setKoneksi('error', 'Gagal terhubung');
+                tampilkanNotif(
+                    `Gagal mengambil data dari Supabase: ${error.message}. Periksa koneksi atau policy RLS SELECT.`,
+                    'error'
+                );
+            }
+        }
+
+        function renderRingkasan() {
+            const produkAktif = state.produk.filter(p => p.aktif !== false).length;
+            const menunggu = state.pesanan.filter(p => p.status_pesanan === 'Menunggu').length;
+            const omzet = state.pesanan
+                .filter(p => p.status_pesanan !== 'Dibatalkan')
+                .reduce((sum, p) => sum + Number(p.total_harga || 0), 0);
+            const lunas = state.pembayaran.filter(b => b.status_pembayaran === 'Lunas').length;
+
+            el.statProdukAktif.textContent = produkAktif;
+            el.statProdukTotal.textContent = `dari ${state.produk.length} total produk`;
+            el.statPesananTotal.textContent = state.pesanan.length;
+            el.statPesananMenunggu.textContent = `${menunggu} menunggu diproses`;
+            el.statOmzet.textContent = formatRupiah(omzet);
+            el.statPembayaranLunas.textContent = `${lunas} pembayaran lunas`;
+            el.statPelanggan.textContent = state.pelanggan.length;
+        }
+
+        function renderPesanan() {
+            const keyword = el.cariPesanan.value.trim().toLowerCase();
+            const filterStatus = el.filterStatusPesanan.value;
+
+            const mapPelanggan = new Map(state.pelanggan.map(c => [c.id, c]));
+            const mapProduk = new Map(state.produk.map(p => [p.id, p]));
+            const mapPembayaran = new Map();
+            for (const b of state.pembayaran) {
+                if (!mapPembayaran.has(b.pesanan_id)) {
+                    mapPembayaran.set(b.pesanan_id, b);
+                }
+            }
+
+            const mapDetail = new Map();
+            for (const d of state.detailPesanan) {
+                const list = mapDetail.get(d.pesanan_id) || [];
+                list.push(d);
+                mapDetail.set(d.pesanan_id, list);
+            }
+
+            const filtered = state.pesanan.filter(order => {
+                if (filterStatus && order.status_pesanan !== filterStatus) return false;
+                if (!keyword) return true;
+
+                const cust = mapPelanggan.get(order.pelanggan_id);
+                const haystack = [
+                    order.nomor_pesanan,
+                    order.alamat_pengiriman,
+                    cust?.nama_pelanggan,
+                    cust?.no_telepon
+                ].join(' ').toLowerCase();
+
+                return haystack.includes(keyword);
+            });
+
+            if (filtered.length === 0) {
+                el.tbodyPesanan.innerHTML = '<tr><td colspan="6" class="empty-state">Belum ada pesanan yang sesuai.</td></tr>';
+                return;
+            }
+
+            const opsiStatusPesanan = ['Menunggu', 'Diproses', 'Dikirim', 'Selesai', 'Dibatalkan'];
+            const opsiStatusBayar = ['Menunggu', 'Lunas', 'Gagal'];
+
+            el.tbodyPesanan.innerHTML = filtered.map(order => {
+                const cust = mapPelanggan.get(order.pelanggan_id);
+                const bayar = mapPembayaran.get(order.id);
+                const items = mapDetail.get(order.id) || [];
+
+                const itemText = items.length > 0
+                    ? items.map(it => {
+                        const prod = mapProduk.get(it.produk_id);
+                        return `${escapeHtml(prod?.nama_produk || 'Produk #' + it.produk_id)} x${it.jumlah}`;
+                    }).join('<br>')
+                    : '<span class="muted">Detail tidak ditemukan</span>';
+
+                const waUrl = cust?.no_telepon
+                    ? formatWaLink(
+                        cust.no_telepon,
+                        `Halo ${cust.nama_pelanggan}, terima kasih telah memesan di AKSESORIS. Nomor pesanan Anda: ${order.nomor_pesanan}.`
+                    )
+                    : '';
+
+                return `
+                    <tr>
+                        <td>
+                            <strong>${escapeHtml(order.nomor_pesanan)}</strong><br>
+                            <span class="muted">${formatTanggal(order.created_at)}</span>
+                        </td>
+                        <td>
+                            <strong>${escapeHtml(cust?.nama_pelanggan || '-')}</strong><br>
+                            <span>${escapeHtml(cust?.no_telepon || '-')}</span>
+                            ${waUrl ? `<br><a href="${escapeHtml(waUrl)}" target="_blank" style="color: var(--pink-dark); font-weight: 700; font-size: 12px;">Chat WhatsApp</a>` : ''}
+                            <div class="muted" style="margin-top: 4px;">${escapeHtml(order.alamat_pengiriman || cust?.alamat || '-')}</div>
+                        </td>
+                        <td>
+                            <div>${itemText}</div>
+                            <strong style="display: inline-block; margin-top: 6px; color: var(--pink-dark);">${formatRupiah(order.total_harga)}</strong>
+                        </td>
+                        <td>
+                            <span class="badge ${badgeClass(order.status_pesanan)}">${escapeHtml(order.status_pesanan)}</span>
+                            <select class="inline-select" data-action="status-pesanan" data-id="${order.id}">
+                                ${opsiStatusPesanan.map(st => `<option value="${st}" ${order.status_pesanan === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td>
+                            ${bayar ? `
+                                <div><strong>${escapeHtml(bayar.metode_pembayaran)}</strong></div>
+                                <span class="badge ${badgeClass(bayar.status_pembayaran)}">${escapeHtml(bayar.status_pembayaran)}</span>
+                                <select class="inline-select" data-action="status-pembayaran" data-id="${bayar.id}">
+                                    ${opsiStatusBayar.map(sb => `<option value="${sb}" ${bayar.status_pembayaran === sb ? 'selected' : ''}>${sb}</option>`).join('')}
+                                </select>
+                            ` : '<span class="muted">Belum ada data pembayaran</span>'}
+                        </td>
+                        <td>
+                            <div class="cell-actions">
+                                <button type="button" class="btn-admin danger small" data-action="hapus-pesanan" data-id="${order.id}">Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderProduk() {
+            const keyword = el.cariProduk.value.trim().toLowerCase();
+            const filtered = state.produk.filter(p =>
+                !keyword ||
+                String(p.nama_produk || '').toLowerCase().includes(keyword) ||
+                String(p.kategori || '').toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length === 0) {
+                el.tbodyProduk.innerHTML = '<tr><td colspan="6" class="empty-state">Tidak ada produk yang ditemukan.</td></tr>';
+                return;
+            }
+
+            el.tbodyProduk.innerHTML = filtered.map(item => `
+                <tr>
+                    <td>
+                        <img
+                            class="thumb"
+                            src="${escapeHtml(item.gambar_url || 'https://placehold.co/120x120?text=Produk')}"
+                            alt="${escapeHtml(item.nama_produk)}"
+                            onerror="this.onerror=null; this.src='https://placehold.co/120x120?text=No+Img';"
+                        >
+                    </td>
+                    <td>
+                        <strong>${escapeHtml(item.nama_produk)}</strong>
+                        <span class="muted">(${escapeHtml(item.kategori || 'Aksesoris')})</span>
+                        <div class="muted" style="margin-top: 4px;">${escapeHtml(item.deskripsi || '-')}</div>
+                    </td>
+                    <td><strong>${formatRupiah(item.harga)}</strong></td>
+                    <td>${Number(item.stok ?? 0)}</td>
+                    <td>
+                        <span class="badge ${item.aktif !== false ? 'aktif' : 'nonaktif'}">
+                            ${item.aktif !== false ? 'Aktif' : 'Nonaktif'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="cell-actions">
+                            <button type="button" class="btn-admin secondary small" data-action="edit-produk" data-id="${item.id}">Edit</button>
+                            <button type="button" class="btn-admin small" data-action="toggle-produk" data-id="${item.id}" data-aktif="${item.aktif !== false}">
+                                ${item.aktif !== false ? 'Nonaktifkan' : 'Aktifkan'}
+                            </button>
+                            <button type="button" class="btn-admin danger small" data-action="hapus-produk" data-id="${item.id}">Hapus</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPelanggan() {
+            const keyword = el.cariPelanggan.value.trim().toLowerCase();
+            const hitungOrder = new Map();
+            for (const o of state.pesanan) {
+                hitungOrder.set(o.pelanggan_id, (hitungOrder.get(o.pelanggan_id) || 0) + 1);
+            }
+
+            const filtered = state.pelanggan.filter(c => {
+                if (!keyword) return true;
+                return [c.nama_pelanggan, c.no_telepon, c.alamat]
+                    .join(' ')
+                    .toLowerCase()
+                    .includes(keyword);
+            });
+
+            if (filtered.length === 0) {
+                el.tbodyPelanggan.innerHTML = '<tr><td colspan="6" class="empty-state">Belum ada data pelanggan.</td></tr>';
+                return;
+            }
+
+            el.tbodyPelanggan.innerHTML = filtered.map(c => {
+                const waUrl = formatWaLink(c.no_telepon, `Halo ${c.nama_pelanggan}, ini admin AKSESORIS.`);
+                return `
+                    <tr>
+                        <td>#${c.id}</td>
+                        <td><strong>${escapeHtml(c.nama_pelanggan)}</strong></td>
+                        <td>
+                            ${escapeHtml(c.no_telepon || '-')}
+                            ${waUrl ? `<br><a href="${escapeHtml(waUrl)}" target="_blank" style="color: var(--pink-dark); font-weight: 700; font-size: 12px;">Chat WA</a>` : ''}
+                        </td>
+                        <td>${escapeHtml(c.alamat || '-')}</td>
+                        <td>${hitungOrder.get(c.id) || 0} pesanan</td>
+                        <td>${formatTanggal(c.created_at)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderSemua() {
+            renderRingkasan();
+            renderPesanan();
+            renderProduk();
+            renderPelanggan();
+        }
+
+        function resetFormProduk() {
+            el.formProduk.reset();
+            el.produkId.value = '';
+            el.inputKategori.value = 'Aksesoris';
+            el.inputStok.value = '20';
+            el.inputAktif.checked = true;
+            el.judulFormProduk.textContent = 'Tambah Produk Baru';
+        }
+
+        function isiFormEditProduk(id) {
+            const item = state.produk.find(p => p.id === id);
+            if (!item) return;
+
+            el.produkId.value = item.id;
+            el.inputNamaProduk.value = item.nama_produk || '';
+            el.inputKategori.value = item.kategori || 'Aksesoris';
+            el.inputHarga.value = Number(item.harga || 0);
+            el.inputStok.value = Number(item.stok ?? 0);
+            el.inputGambarUrl.value = item.gambar_url || '';
+            el.inputDeskripsi.value = item.deskripsi || '';
+            el.inputAktif.checked = item.aktif !== false;
+            el.judulFormProduk.textContent = `Edit Produk: ${item.nama_produk}`;
+            el.formProduk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function tanganiErrorMutasi(error, aksi) {
+            console.error(`Gagal ${aksi}:`, error);
+            if (error?.code === '42501' || String(error?.message || '').includes('row-level security')) {
+                tampilkanNotif(
+                    `Gagal ${aksi}: ditolak oleh Row Level Security (RLS) Supabase. Jalankan SQL policy di tab "Koordinasi & SQL RLS".`,
+                    'warn'
+                );
+                return;
+            }
+            tampilkanNotif(`Gagal ${aksi}: ${error?.message || 'Terjadi kesalahan'}`, 'error');
+        }
+
+        el.formProduk.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const id = el.produkId.value ? Number(el.produkId.value) : null;
+            const payload = {
+                nama_produk: el.inputNamaProduk.value.trim(),
+                kategori: el.inputKategori.value.trim() || 'Aksesoris',
+                harga: Number(el.inputHarga.value),
+                stok: Number(el.inputStok.value),
+                gambar_url: el.inputGambarUrl.value.trim() || null,
+                deskripsi: el.inputDeskripsi.value.trim() || null,
+                aktif: el.inputAktif.checked
+            };
+
+            if (!payload.nama_produk || Number.isNaN(payload.harga)) {
+                tampilkanNotif('Nama produk dan harga wajib diisi dengan benar.', 'warn');
+                return;
+            }
+
+            try {
+                if (id) {
+                    const { data, error } = await supabase
+                        .from('produk')
+                        .update(payload)
+                        .eq('id', id)
+                        .select('id');
+                    if (error) throw error;
+                    if (!data || data.length === 0) {
+                        throw new Error('Tidak ada baris yang berubah (kemungkinan RLS UPDATE belum diizinkan).');
+                    }
+                    tampilkanNotif(`Produk "${payload.nama_produk}" berhasil diperbarui dan tersinkron ke web utama.`, 'success');
+                } else {
+                    const { data, error } = await supabase
+                        .from('produk')
+                        .insert(payload)
+                        .select('id');
+                    if (error) throw error;
+                    if (!data || data.length === 0) {
+                        throw new Error('Produk gagal ditambahkan (periksa RLS INSERT pada tabel produk).');
+                    }
+                    tampilkanNotif(`Produk "${payload.nama_produk}" berhasil ditambahkan ke web utama.`, 'success');
+                }
+
+                resetFormProduk();
+                await muatSemuaData();
+            } catch (error) {
+                tanganiErrorMutasi(error, id ? 'memperbarui produk' : 'menambah produk');
+            }
+        });
+
+        el.tbodyProduk.addEventListener('click', async (event) => {
+            const btn = event.target.closest('button[data-action]');
+            if (!btn) return;
+
+            const action = btn.dataset.action;
+            const id = Number(btn.dataset.id);
+
+            if (action === 'edit-produk') {
+                isiFormEditProduk(id);
+                return;
+            }
+
+            if (action === 'toggle-produk') {
+                const aktifSekarang = btn.dataset.aktif === 'true';
+                try {
+                    const { data, error } = await supabase
+                        .from('produk')
+                        .update({ aktif: !aktifSekarang })
+                        .eq('id', id)
+                        .select('id');
+                    if (error) throw error;
+                    if (!data || data.length === 0) {
+                        throw new Error('Status tidak berubah (periksa policy RLS UPDATE pada tabel produk).');
+                    }
+                    await muatSemuaData();
+                    tampilkanNotif('Status tampil produk di web utama berhasil diperbarui.', 'success');
+                } catch (error) {
+                    tanganiErrorMutasi(error, 'mengubah status produk');
+                }
+                return;
+            }
+
+            if (action === 'hapus-produk') {
+                if (!confirm('Hapus produk ini? Produk yang sudah dipakai di detail pesanan tidak bisa dihapus permanen (gunakan Nonaktifkan sebagai gantinya).')) {
+                    return;
+                }
+                try {
+                    const { data, error } = await supabase
+                        .from('produk')
+                        .delete()
+                        .eq('id', id)
+                        .select('id');
+                    if (error) throw error;
+                    if (!data || data.length === 0) {
+                        throw new Error('Produk tidak terhapus (periksa policy RLS DELETE pada tabel produk).');
+                    }
+                    await muatSemuaData();
+                    tampilkanNotif('Produk berhasil dihapus.', 'success');
+                } catch (error) {
+                    tanganiErrorMutasi(error, 'menghapus produk');
+                }
+            }
+        });
+
+        el.tbodyPesanan.addEventListener('change', async (event) => {
+            const select = event.target.closest('select[data-action]');
+            if (!select) return;
+
+            const action = select.dataset.action;
+            const id = Number(select.dataset.id);
+            const nilaiBaru = select.value;
+
+            try {
+                if (action === 'status-pesanan') {
+                    const { data, error } = await supabase
+                        .from('pesanan')
+                        .update({ status_pesanan: nilaiBaru })
+                        .eq('id', id)
+                        .select('id');
+                    if (error) throw error;
+                    if (!data || data.length === 0) {
+                        throw new Error('Status pesanan tidak berubah (periksa policy RLS UPDATE pada tabel pesanan).');
+                    }
+                    await muatSemuaData();
+                    tampilkanNotif(`Status pesanan #${id} diubah menjadi "${nilaiBaru}".`, 'success');
+                } else if (action === 'status-pembayaran') {
+                    const { data, error } = await supabase
+                        .from('pembayaran')
+                        .update({ status_pembayaran: nilaiBaru })
+                        .eq('id', id)
+                        .select('id');
+                    if (error) throw error;
+                    if (!data || data.length === 0) {
+                        throw new Error('Status pembayaran tidak berubah (periksa policy RLS UPDATE pada tabel pembayaran).');
+                    }
+                    await muatSemuaData();
+                    tampilkanNotif(`Status pembayaran diubah menjadi "${nilaiBaru}".`, 'success');
+                }
+            } catch (error) {
+                tanganiErrorMutasi(error, 'memperbarui status');
+                await muatSemuaData();
+            }
+        });
+
+        el.tbodyPesanan.addEventListener('click', async (event) => {
+            const btn = event.target.closest('button[data-action="hapus-pesanan"]');
+            if (!btn) return;
+
+            const id = Number(btn.dataset.id);
+            if (!confirm('Hapus pesanan ini beserta detail dan data pembayarannya?')) {
+                return;
+            }
+
+            try {
+                const { error: errBayar } = await supabase.from('pembayaran').delete().eq('pesanan_id', id);
+                if (errBayar) throw errBayar;
+
+                const { error: errDetail } = await supabase.from('detail_pesanan').delete().eq('pesanan_id', id);
+                if (errDetail) throw errDetail;
+
+                const { data, error } = await supabase
+                    .from('pesanan')
+                    .delete()
+                    .eq('id', id)
+                    .select('id');
+                if (error) throw error;
+                if (!data || data.length === 0) {
+                    throw new Error('Pesanan tidak terhapus (periksa policy RLS DELETE).');
+                }
+                await muatSemuaData();
+                tampilkanNotif('Pesanan berhasil dihapus.', 'success');
+            } catch (error) {
+                tanganiErrorMutasi(error, 'menghapus pesanan');
+            }
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        el.btnRefresh.addEventListener('click', muatSemuaData);
+        el.btnResetProduk.addEventListener('click', resetFormProduk);
+        el.cariPesanan.addEventListener('input', renderPesanan);
+        el.filterStatusPesanan.addEventListener('change', renderPesanan);
+        el.cariProduk.addEventListener('input', renderProduk);
+        el.cariPelanggan.addEventListener('input', renderPelanggan);
+
+        el.btnCopySql.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(el.sqlAdminRls.textContent);
+                tampilkanNotif('SQL policy admin berhasil disalin ke clipboard.', 'success');
+            } catch (error) {
+                tampilkanNotif('Gagal menyalin otomatis, silakan blok & salin teks SQL secara manual.', 'warn');
+            }
+        });
+
+        muatSemuaData();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pembayaran - AKSESORIS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">AKSESORIS.</div>
+
+        <nav>
+            <a href="tentang.html">Tentang</a>
+            <a href="produk.html">Produk</a>
+            <a href="pembayaran.html">Pembayaran</a>
+            <a href="database.html">Database</a>
+        </nav>
+
+    </header>
+
+
+    <!-- PEMBAYARAN -->
+
+    <section class="pembayaran">
+
+        <h2>Halaman Pembayaran</h2>
+
+        <p>Lengkapi data berikut untuk melakukan pemesanan.</p>
+
+        <form id="formPembayaran">
+
+            <label>Nama Pembeli</label>
+
+            <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama kamu"
+                required
+            >
+
+            <label>Nomor WhatsApp</label>
+
+            <input
+                type="tel"
+                id="nomor"
+                placeholder="Contoh: 08123456789"
+                required
+            >
+
+            <label>Alamat Pengiriman</label>
+
+            <textarea
+                id="alamat"
+                placeholder="Masukkan alamat lengkap"
+                required
+            ></textarea>
+
+            <label>Produk yang Dibeli</label>
+
+            <input
+                type="text"
+                id="produk"
+                placeholder="Nama produk"
+                required
+            >
+
+            <label>Metode Pembayaran</label>
+
+            <select id="metode" required>
+
+                <option value="">Pilih pembayaran</option>
+
+                <option value="Transfer Bank">
+                    Transfer Bank
+                </option>
+
+                <option value="E-Wallet">
+                    E-Wallet
+                </option>
+
+                <option value="COD">
+                    COD
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Konfirmasi Pesanan
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 AKSESORIS. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
